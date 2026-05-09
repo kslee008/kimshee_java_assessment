@@ -22,7 +22,8 @@ public class PrinterHelper
         System.out.println( "| . 4 Enroll Student to Course  |" );
         System.out.println( "| . 5 Show Students Summary     |" );
         System.out.println( "| . 6 Show Courses Summary      |" );
-        System.out.println( "| . 7 Exit                      |" );
+        System.out.println( "| . 7 Show Student Course Passes|" );
+        System.out.println( "| . 8 Exit                      |" );
         System.out.println( "|-------------------------------|" );
     }
 
@@ -38,10 +39,29 @@ public class PrinterHelper
         String id = scanner.next();
         System.out.println( "| Enter student email:                |" );
         String email = scanner.next();
-        System.out.println( "| Enter student birth date(mm/dd/yyyy)|" );
-        DateFormat formatter = new SimpleDateFormat( "mm/dd/yyyy");
-        //TODO validate date format and catch exception to avoid crash
-        Date birthDate = formatter.parse( scanner.next());
+
+        //TODO (DONE) validate date format and catch exception to avoid crash
+
+        DateFormat formatter = new SimpleDateFormat( "MM/dd/yyyy");
+        formatter.setLenient(false);
+        Date birthDate = null;
+
+        scanner.nextLine();
+
+        do{
+            System.out.println( "| Enter student birth date(MM/dd/yyyy)|" );
+            String inputDate = scanner.nextLine();
+
+            try{
+                birthDate = formatter.parse(inputDate);
+                break;
+            }catch (ParseException e){
+                System.out.println("Date format is invalid");
+            }
+        }while(true);
+
+
+
         System.out.println( "|-------------------------------------|" );
         Student student = new Student( id, name, email, birthDate );
         System.out.println( "Student Successfully Registered! " );
